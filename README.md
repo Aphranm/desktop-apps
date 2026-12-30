@@ -1,6 +1,6 @@
 <div align="center">
 
-# Aphra's Desktop Apps
+# Desktop Apps
 
 **A collection of practical desktop apps for Windows — download videos & playlists, turn documents into audiobooks, study inside an encrypted vault, track campus faults, and work with Amharic speech.**
 
@@ -189,4 +189,4 @@ This repository is intentionally friendly to machine discovery:
 ## 📄 License
 
 This repository is released under the [MIT License](LICENSE).
-Book2Audio and the Downloader are delivered by **Aphratuss** — contact: [aphratuss@gmail.com](mailto:aphratuss@gmail.com).
+Book2Audio includes its own terms of use — see [apps/book2audio/TERMS.txt](apps/book2audio/TERMS.txt).

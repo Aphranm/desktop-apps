@@ -1,6 +1,6 @@
-# Aphra's Desktop Apps
+# Desktop Apps
 
-> A collection of practical desktop apps by Aphranm (Aphratuss): a YouTube video/playlist downloader, Book2Audio (PDF/text to audiobook), StudyVault encrypted study tracker, Faulty campus maintenance tracker, and Amharic speech tools. Windows prebuilt binaries are on the GitHub Releases page; source and per-app guides live in `apps/`.
+> A collection of practical desktop apps: a YouTube video/playlist downloader, Book2Audio (PDF/text to audiobook), StudyVault encrypted study tracker, Faulty campus maintenance tracker, and Amharic speech tools. Windows prebuilt binaries are on the GitHub Releases page; source and per-app guides live in `apps/`.
 
 Repository: https://github.com/Aphranm/desktop-apps
 Latest release: https://github.com/Aphranm/desktop-apps/releases/latest
