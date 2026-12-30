@@ -14,7 +14,7 @@ PC that already has all of them. Run it once; it opens IntelliJ ready to run.
 The script sits inside the `faulty` folder:
 
 ```bat
-"C:\Users\aphra\Desktop\Projects\faulty\setup-faulty.cmd"
+"%USERPROFILE%\Desktop\Projects\faulty\setup-faulty.cmd"
 ```
 
 You can also just **double-click `setup-faulty.cmd`** in File Explorer.

@@ -30,8 +30,8 @@ pip install PyQt6 torch transformers sounddevice soundfile numpy omnivoice huggi
 
 | Script | Default `MODEL_DIR` | Model |
 |--------|--------------------|-------|
-| `tts_gui.py` | `C:\Users\aphra\models\tts\amharic-omnivoice-tts` | OmniVoice Amharic TTS |
-| `asr_gui.py` | `C:\Users\aphra\models\asr\ethio-asr-amharic` | Ethio-ASR Amharic speech recognition (transformers seq2seq) |
+| `tts_gui.py` | `%USERPROFILE%\models\tts\amharic-omnivoice-tts` | OmniVoice Amharic TTS |
+| `asr_gui.py` | `%USERPROFILE%\models\asr\ethio-asr-amharic` | Ethio-ASR Amharic speech recognition (transformers seq2seq) |
 
 - The apps choose **CUDA (float16)** automatically when a GPU is available, otherwise **CPU (float32)**.
 

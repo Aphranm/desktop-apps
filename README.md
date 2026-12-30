@@ -112,7 +112,7 @@ Two PyQt6 desktop front-ends for working with Amharic speech offline:
 - **Amharic OmniVoice TTS (`tts_gui.py`):** type Amharic text, optionally choose a reference voice WAV for voice cloning, generate 24 kHz WAV speech, save it, and play it back.
 - **Amharic Mic ASR — Ethio-ASR (`asr_gui.py`):** record from your microphone or load a WAV file, transcribe Amharic speech, and copy the result.
 
-Both load local Hugging Face models from `C:\Users\aphra\models\...` (paths are configurable at the top of each script). See the [Speech Tools guide](apps/speech-tools/README.md) for dependencies and model setup.
+Both load local Hugging Face models from `%USERPROFILE%\models\...` (paths are configurable at the top of each script). See the [Speech Tools guide](apps/speech-tools/README.md) for dependencies and model setup.
 
 📖 Full guide: [apps/speech-tools/README.md](apps/speech-tools/README.md)
 
