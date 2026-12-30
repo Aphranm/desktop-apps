@@ -1,0 +1,10 @@
+Book2Audio - Terms & Conditions and Disclaimer
+Delivered by Aphratuss | Contact: aphratuss@gmail.com
+
+1. User Responsibility: You are solely responsible for any files, documents, or
+   text you convert with Book2Audio, and for any audio files generated. Aphratuss
+   is not responsible for what files you use this software on, including
+   copyright compliance or content legality.
+2. Voice Cloning Consent: When using Kyutai Pocket TTS with custom reference
+   WAV audio, you confirm you have consent/rights and will not impersonate others.
+3. As-Is Software: Provided "as-is" without warranties of any kind.

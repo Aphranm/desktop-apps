@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "name": "desktop-apps",
+    "owner": "Aphranm",
+    "author": "Aphratuss (Aphranm)",
+    "contact": "aphratuss@gmail.com",
+    "url": "https://github.com/Aphranm/desktop-apps",
+    "license": "MIT",
+    "description": "A collection of practical Windows desktop apps: YouTube video/playlist downloader, Book2Audio (PDF/text to audiobook), StudyVault encrypted study tracker, Faulty campus maintenance tracker (JavaFX), and Amharic speech tools (ASR/TTS).",
+    "latest_release_url": "https://github.com/Aphranm/desktop-apps/releases/latest",
+    "keywords": [
+      "desktop apps",
+      "windows apps",
+      "open source",
+      "youtube downloader",
+      "yt-dlp",
+      "pdf to audiobook",
+      "text to speech",
+      "offline tts",
+      "study tracker",
+      "encrypted vault",
+      "pomodoro",
+      "javafx",
+      "amharic speech",
+      "speech to text"
+    ]
+  },
+  "apps": [
+    {
+      "id": "ytdownloader",
+      "name": "Video & Playlist Downloader",
+      "executable": "ytdownloader.exe",
+      "version": "1.0.0",
+      "category": "Media downloader",
+      "tagline": "Download YouTube videos, full playlists, or MP3/M4A audio up to 4K.",
+      "description": "A lightweight Windows desktop app for downloading single videos, full playlists, and high-quality audio using yt-dlp and ffmpeg. It auto-detects or downloads yt-dlp and ffmpeg, detects mixed video/playlist links, offers automatic quality fallback, optional English subtitle embedding, and live progress.",
+      "platforms": ["Windows 10", "Windows 11"],
+      "architecture": "x64",
+      "language": "Executable (source not included)",
+      "tech_stack": ["yt-dlp", "ffmpeg"],
+      "features": [
+        "Zero-setup detection or automatic download of yt-dlp and ffmpeg",
+        "Single video and full playlist downloads with numbered files",
+        "Smart mixed-link detection (watch?v=...&list=...) asks playlist vs single video",
+        "Quality choices: 2160p, 1440p, 1080p, 720p, 480p, 360p, Audio Only MP3/M4A",
+        "Automatic quality fallback when the chosen resolution is unavailable",
+        "Optional English subtitle embedding",
+        "Live progress, execution console, open output folder"
+      ],
+      "download": {
+        "filename": "ytdownloader.exe",
+        "size_mb": 37,
+        "url": "https://github.com/Aphranm/desktop-apps/releases/latest/download/ytdownloader.exe"
+      },
+      "source_path": "apps/ytdownloader",
+      "readme": "apps/ytdownloader/README.md",
+      "requires_admin": false,
+      "keywords": ["youtube downloader", "playlist downloader", "yt-dlp gui", "4k downloader", "mp3 downloader", "m4a", "ffmpeg", "video downloader", "windows exe"]
+    },
+    {
+      "id": "book2audio",
+      "name": "Book2Audio",
+      "executable": "Book2Audio.exe",
+      "version": "2.0.0",
+      "category": "Text to speech / Audiobook creator",
+      "tagline": "Turn PDF, DOCX, TXT and Markdown documents into MP3 audiobooks offline with Kokoro and Kyutai Pocket TTS voices.",
+      "description": "Book2Audio converts documents into MP3 audiobooks completely on your computer. It extracts and cleans text from PDF, DOCX, TXT, MD, HTML/XML or pasted text, chunks it, and synthesizes speech with two bundled offline neural engines (Kokoro-82M and Kyutai Pocket TTS) via sherpa-onnx. Pocket TTS supports voice cloning from a reference WAV. The installer bundles both AI models.",
+      "platforms": ["Windows 10", "Windows 11"],
+      "architecture": "x64",
+      "language": "Python",
+      "tech_stack": ["Python 3.11+", "PyQt6", "sherpa-onnx", "Kokoro-82M", "Kyutai Pocket TTS", "lameenc", "pypdf", "python-docx"],
+      "features": [
+        "Input formats: PDF, DOCX, TXT, Markdown, HTML/XML, pasted text, drag and drop",
+        "Offline AI TTS engines: Kokoro-82M and Kyutai Pocket TTS",
+        "Voice cloning from a reference WAV with Pocket TTS",
+        "Editable extracted text preview with live word count",
+        "MP3 output with adjustable speed 0.70x-1.50x and CPU thread count",
+        "Live progress bar with ETA, cancel, Test Voice button",
+        "Bundled models in the installer: fully offline after installation",
+        "Experimental Qwen3-TTS Audiobook Studio (multilingual, EPUB support, resumable chunked generation)"
+      ],
+      "download": {
+        "filename": "Book2Audio-Setup.exe",
+        "size_mb": 439,
+        "url": "https://github.com/Aphranm/desktop-apps/releases/latest/download/Book2Audio-Setup.exe"
+      },
+      "source_path": "apps/book2audio",
+      "readme": "apps/book2audio/README.md",
+      "entrypoints": ["apps/book2audio/book2audio.py", "apps/book2audio/experimental/qwen3_tts_studio.py", "apps/book2audio/experimental/kokoro_pdf_to_wav.py"],
+      "requires_admin": false,
+      "keywords": ["pdf to audiobook", "pdf to mp3", "text to speech", "txt to audio", "docx to audio", "offline tts", "kokoro tts", "pocket tts", "voice cloning", "sherpa-onnx", "audiobook generator", "qwen3-tts", "pyqt6"]
+    },
+    {
+      "id": "studyvault",
+      "name": "StudyVault (Study Progress Identifier v2)",
+      "executable": "StudyProgressIdentifier.exe",
+      "version": "2.0.0",
+      "category": "Study planner / Encrypted vault",
+      "tagline": "A private, password-protected study vault with subjects, tasks, paired files, Pomodoro timer and presence guard.",
+      "description": "StudyVault (formerly Study Progress Identifier) is a local encrypted study planner. The vault is encrypted with Fernet (AES) using a key derived from a master password via PBKDF2-SHA256 (390,000 iterations) and stored at %APPDATA%\\StudyProgressIdentifierV2\\vault.spiv. It manages colour-coded subjects and tasks, paired study files, a visual folder browser with thumbnails, a Pomodoro focus timer with spoken reminders, an optional webcam presence guard powered by MediaPipe, and archive/reset functionality.",
+      "platforms": ["Windows 10", "Windows 11"],
+      "architecture": "x64",
+      "language": "Python",
+      "tech_stack": ["Python 3.11+", "pywebview", "cryptography", "OpenCV", "MediaPipe", "pyttsx3", "Pillow", "PyInstaller", "Inno Setup"],
+      "features": [
+        "Encrypted local vault (Fernet/AES + PBKDF2-SHA256 390,000 iterations)",
+        "Master password setup, unlock, lock and change password",
+        "Colour-coded subjects with tasks and completion tracking",
+        "Pair files to tasks and open them natively",
+        "Visual folder browser with image thumbnails",
+        "Pomodoro focus timer with spoken notifications and logged focus minutes",
+        "Optional Presence Vision Guard using webcam and MediaPipe",
+        "Archive and reset with backup",
+        "Per-user install, no admin rights; vault untouched by upgrades/uninstall"
+      ],
+      "download": {
+        "filename": "StudyProgressIdentifier_Setup.exe",
+        "size_mb": 170,
+        "url": "https://github.com/Aphranm/desktop-apps/releases/latest/download/StudyProgressIdentifier_Setup.exe"
+      },
+      "source_path": "apps/studyvault",
+      "readme": "apps/studyvault/README.md",
+      "entrypoints": ["apps/studyvault/src/main.py"],
+      "requires_admin": false,
+      "keywords": ["studyvault", "study progress identifier", "study tracker", "study planner", "encrypted vault", "pomodoro timer", "focus timer", "presence detection", "mediapipe", "pywebview", "fernet", "pbkdf2", "student productivity"]
+    },
+    {
+      "id": "faulty",
+      "name": "Faulty",
+      "version": "1.0.0",
+      "category": "Campus facility management",
+      "tagline": "University campus facility fault reporting and maintenance tracking system built with JavaFX 21.",
+      "description": "Faulty is a JavaFX 21 desktop application for logging, prioritising, assigning and resolving facility faults across a university campus. It supports standard and emergency fault tickets, a live dashboard of total/open/resolved counts, search and status/category filtering, and full create/update/delete ticket management. A one-command Windows setup script installs any missing JDK 21, JavaFX 21 and IntelliJ IDEA and configures the project.",
+      "platforms": ["Windows 10", "Windows 11", "macOS", "Linux"],
+      "architecture": "any (JDK 21 + JavaFX 21)",
+      "language": "Java",
+      "tech_stack": ["Java 21", "JavaFX 21", "IntelliJ IDEA", "Inno Setup not required"],
+      "features": [
+        "Create, update and delete fault tickets",
+        "Standard and emergency fault types with priority and SLA handling",
+        "Live dashboard counters: total, open, resolved",
+        "Live search by ID, location or description",
+        "Filter by status, category, or open/emergency only",
+        "One-command Windows setup (JDK 21 + JavaFX 21 + IntelliJ IDEA)",
+        "Layered model / service / ui architecture"
+      ],
+      "download": null,
+      "source_path": "apps/faulty",
+      "readme": "apps/faulty/README.md",
+      "entrypoints": ["apps/faulty/setup-faulty.cmd", "apps/faulty/src/ui/FacilityFaultApp.java"],
+      "keywords": ["java", "javafx", "campus maintenance", "facility management", "fault reporting", "maintenance tracker", "helpdesk", "ticketing system", "university project", "jdk 21"]
+    },
+    {
+      "id": "speech-tools",
+      "name": "Amharic Speech Tools",
+      "version": "1.0.0",
+      "category": "Speech AI tools",
+      "tagline": "PyQt6 desktop GUIs for Amharic text-to-speech (OmniVoice) and speech-to-text (Ethio-ASR).",
+      "description": "Two PyQt6 desktop front-ends for offline Amharic speech processing. tts_gui.py generates 24 kHz Amharic speech with OmniVoice (optional reference-WAV voice cloning). asr_gui.py records from a microphone or loads a WAV file and transcribes Amharic speech with Ethio-ASR (Hugging Face transformers). Models are loaded from local folders configured at the top of each script; CUDA is used automatically when available.",
+      "platforms": ["Windows 10", "Windows 11"],
+      "architecture": "x64 (CUDA GPU recommended)",
+      "language": "Python",
+      "tech_stack": ["Python 3.11+", "PyQt6", "PyTorch", "Transformers", "OmniVoice", "sounddevice", "soundfile"],
+      "features": [
+        "Amharic text-to-speech GUI with device selection",
+        "Optional voice cloning from a reference WAV",
+        "Playback and save of generated 24 kHz WAV",
+        "Microphone recording and WAV file loading for ASR",
+        "Amharic speech-to-text with Ethio-ASR",
+        "Automatic CUDA/CPU selection",
+        "Command-line smoke tests: test_tts.py and test_asr.py"
+      ],
+      "download": null,
+      "source_path": "apps/speech-tools",
+      "readme": "apps/speech-tools/README.md",
+      "entrypoints": ["apps/speech-tools/tts_gui.py", "apps/speech-tools/asr_gui.py"],
+      "keywords": ["amharic tts", "amharic asr", "amharic speech to text", "ethio-asr", "omnivoice", "voice cloning", "speech recognition", "speech synthesis", "transformers", "pytorch", "pyqt6", "ethiopia"]
+    }
+  ]
+}

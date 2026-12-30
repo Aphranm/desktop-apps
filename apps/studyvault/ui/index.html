@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Progress Identifier</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOCK / SETUP SCREEN -->
+  <div id="auth-screen" class="auth-overlay">
+    <div class="auth-card">
+      <div class="brand-badge">SPI v2 • ENCRYPTED VAULT</div>
+      <h1 id="auth-title">Unlock Your Study Vault</h1>
+      <p id="auth-subtitle">Your progress, tasks, and file links are AES-encrypted locally.</p>
+      <input type="password" id="auth-password" placeholder="Enter Master Password" autocomplete="current-password" />
+      <input type="password" id="auth-confirm" class="hidden" placeholder="Confirm Master Password" autocomplete="new-password" />
+      <button id="auth-submit" class="btn-primary">Unlock</button>
+      <div id="auth-error" class="error-text"></div>
+      <div class="auth-footer">
+        <span id="vault-path-label"></span>
+        <span>Built by aphratuss (aphratuss@gmail.com)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="logo-block">
+        <div class="logo-dot"></div>
+        <div>
+          <div class="logo-title">Study Identifier</div>
+          <div class="logo-sub">aphratuss • Local Vault</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="tasks">📋 Tasks &amp; Paired Files</button>
+        <button class="nav-btn" data-tab="browser">🗂️ Visual Folder Browser</button>
+        <button class="nav-btn" data-tab="focus">⏱️ Focus &amp; Vision</button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-header">
+          <span>SUBJECTS</span>
+          <button id="btn-new-subject" class="icon-btn" title="Add Subject">+</button>
+        </div>
+        <div id="subject-list" class="subject-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="stat-pill">
+          <span id="stat-minutes">0</span> min focused • <span id="stat-sessions">0</span> sessions
+        </div>
+        <button id="btn-archive-reset" class="btn-ghost" title="Saves a backup copy and clears active data">🧹 Archive &amp; Reset</button>
+        <button id="btn-lock" class="btn-ghost">🔒 Lock Vault</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- TAB 1: TASKS & PAIRED FILES -->
+      <section id="tab-tasks" class="tab-panel active">
+        <header class="top-bar">
+          <div>
+            <h2 id="active-subject-title">General Studies</h2>
+            <div class="progress-wrap">
+              <div class="progress-track"><div id="subject-progress-bar" class="progress-fill"></div></div>
+              <span id="subject-progress-text">0% complete</span>
+            </div>
+          </div>
+          <div class="add-task-box">
+            <input type="text" id="new-task-input" placeholder="Add a new study task..." maxlength="240" />
+            <button id="btn-add-task" class="btn-primary">+ Add Task</button>
+          </div>
+        </header>
+
+        <div id="task-list" class="task-list"></div>
+      </section>
+
+      <!-- TAB 2: VISUAL FOLDER BROWSER -->
+      <section id="tab-browser" class="tab-panel">
+        <header class="top-bar">
+          <div class="browser-controls">
+            <button id="btn-up-folder" class="btn-ghost">⬆ Up</button>
+            <button id="btn-pick-root" class="btn-primary">📁 Choose Study Folder</button>
+            <button id="btn-refresh-folder" class="btn-ghost">↻ Refresh</button>
+          </div>
+          <div id="breadcrumbs" class="breadcrumbs"></div>
+        </header>
+
+        <div id="browser-grid" class="browser-grid"></div>
+      </section>
+
+      <!-- TAB 3: FOCUS & VISION -->
+      <section id="tab-focus" class="tab-panel">
+        <div class="focus-layout">
+          <div class="focus-card">
+            <h2>Pomodoro Focus Timer</h2>
+            <div id="timer-display" class="timer-display">25:00</div>
+            <p id="timer-caption" class="muted">25-minute focus session</p>
+            <div class="timer-actions">
+              <button id="btn-timer-start" class="btn-primary">▶ Start</button>
+              <button id="btn-timer-pause" class="btn-ghost">⏸ Pause</button>
+              <button id="btn-timer-reset" class="btn-ghost">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="focus-card">
+            <h2>Presence Vision Guard</h2>
+            <p class="muted">Optional local webcam presence check (never records or uploads).</p>
+            <div id="vision-badge" class="vision-badge" data-status="off">Status: OFF</div>
+            <div class="timer-actions">
+              <button id="btn-vision-on" class="btn-primary">Enable Guard</button>
+              <button id="btn-vision-off" class="btn-ghost">Disable</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- QUICK PAIR MODAL -->
+  <div id="pair-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Pair File to a Study Task</h3>
+      <p id="pair-file-name" class="muted"></p>
+      <label for="pair-subject-select">Subject</label>
+      <select id="pair-subject-select"></select>
+      <label for="pair-task-select">Existing Task</label>
+      <select id="pair-task-select"></select>
+      <div class="divider">OR create a new task &amp; pair immediately</div>
+      <input type="text" id="pair-new-task" placeholder="New task title (optional)" maxlength="240" />
+      <div id="pair-error" class="error-text"></div>
+      <div class="modal-actions">
+        <button id="pair-cancel" class="btn-ghost">Cancel</button>
+        <button id="pair-confirm" class="btn-primary">🔗 Pair File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE / EDIT SUBJECT MODAL -->
+  <div id="subject-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="subject-modal-title">Create Subject</h3>
+      <input type="text" id="subject-name-input" placeholder="e.g., Calculus II, Organic Chemistry" maxlength="80" />
+      <div class="color-row">
+        <label for="subject-color-input">Subject color</label>
+        <input type="color" id="subject-color-input" value="#6366f1" />
+      </div>
+      <div id="subject-error" class="error-text"></div>
+      <div class="modal-actions">
+        <button id="subject-cancel" class="btn-ghost">Cancel</button>
+        <button id="subject-save" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT TASK MODAL -->
+  <div id="edit-task-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Edit Task</h3>
+      <input type="text" id="edit-task-input" placeholder="Task title" maxlength="240" />
+      <div id="edit-task-error" class="error-text"></div>
+      <div class="modal-actions">
+        <button id="edit-task-cancel" class="btn-ghost">Cancel</button>
+        <button id="edit-task-save" class="btn-primary">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

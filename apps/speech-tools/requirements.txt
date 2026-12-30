@@ -1,0 +1,13 @@
+# Amharic Speech Tools - runtime dependencies
+# Python 3.11+; PyTorch with CUDA is recommended but CPU works
+PyQt6
+torch
+transformers
+sounddevice
+soundfile
+numpy
+omnivoice
+
+# The apps load local model folders from MODEL_DIR (see README.md).
+# huggingface_hub is only needed if you want to download the models yourself.
+# huggingface_hub

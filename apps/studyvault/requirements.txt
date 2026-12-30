@@ -1,0 +1,13 @@
+# StudyVault (Study Progress Identifier v2) - runtime dependencies
+# Python 3.11+ on Windows 10/11 x64
+pywebview
+cryptography
+Pillow
+pyttsx3
+
+# Webcam Presence Vision Guard
+opencv-python
+mediapipe
+
+# Build tooling (optional, needed for build_exe.ps1)
+# pyinstaller

@@ -1,0 +1,34 @@
+# Aphra's Desktop Apps
+
+> A collection of practical desktop apps by Aphranm (Aphratuss): a YouTube video/playlist downloader, Book2Audio (PDF/text to audiobook), StudyVault encrypted study tracker, Faulty campus maintenance tracker, and Amharic speech tools. Windows prebuilt binaries are on the GitHub Releases page; source and per-app guides live in `apps/`.
+
+Repository: https://github.com/Aphranm/desktop-apps
+Latest release: https://github.com/Aphranm/desktop-apps/releases/latest
+Author: Aphratuss (Aphranm) — aphratuss@gmail.com
+License: MIT
+
+## Apps
+
+- [Video & Playlist Downloader](https://github.com/Aphranm/desktop-apps/tree/main/apps/ytdownloader): Windows exe that downloads single videos, full playlists, or MP3/M4A audio up to 4K using yt-dlp + ffmpeg. Auto-installs missing tools, detects mixed playlist links, falls back to lower quality automatically, optional English subtitles, live progress. Download: https://github.com/Aphranm/desktop-apps/releases/latest/download/ytdownloader.exe (~37 MB). Keywords: youtube downloader, playlist downloader, yt-dlp GUI, 4K, MP3.
+- [Book2Audio](https://github.com/Aphranm/desktop-apps/tree/main/apps/book2audio): Converts PDF, DOCX, TXT, Markdown, HTML or pasted text into MP3 audiobooks fully offline with bundled Kokoro-82M and Kyutai Pocket TTS voices (sherpa-onnx). Voice cloning with a reference WAV, speed 0.70x–1.50x, chunked progress + ETA, editable text preview. Installer bundles models. Download: https://github.com/Aphranm/desktop-apps/releases/latest/download/Book2Audio-Setup.exe (~439 MB). Experimental Qwen3-TTS multilingual studio included. Keywords: PDF to audiobook, text to speech, offline TTS, Kokoro, Pocket TTS, voice cloning.
+- [StudyVault — Study Progress Identifier v2](https://github.com/Aphranm/desktop-apps/tree/main/apps/studyvault): Local encrypted study planner (Fernet/AES + PBKDF2-SHA256 390k iterations, vault at %APPDATA%\StudyProgressIdentifierV2\vault.spiv). Subjects and tasks, paired files, visual folder browser, Pomodoro timer with spoken reminders, optional webcam Presence Vision Guard (MediaPipe), archive/reset. Per-user installer, no admin rights. Download: https://github.com/Aphranm/desktop-apps/releases/latest/download/StudyProgressIdentifier_Setup.exe (~170 MB). Keywords: StudyVault, study tracker, encrypted vault, Pomodoro.
+- [Faulty](https://github.com/Aphranm/desktop-apps/tree/main/apps/faulty): JavaFX 21 university campus facility fault reporting and maintenance tracking system. Fault tickets (standard/emergency), CRUD, dashboard counters, search and filters by status/category, one-command Windows setup script that installs JDK 21, JavaFX 21 and IntelliJ IDEA. No prebuilt binary; run from source. Keywords: JavaFX, Java 21, facility management, maintenance tracker.
+- [Amharic Speech Tools](https://github.com/Aphranm/desktop-apps/tree/main/apps/speech-tools): PyQt6 GUIs for offline Amharic TTS with OmniVoice (optional voice cloning from a reference WAV) and Amharic ASR with Ethio-ASR (microphone record or WAV file, transformers). Loads local models from configurable MODEL_DIR paths; CUDA used automatically. Run from source. Keywords: Amharic TTS, Amharic ASR, Ethio-ASR, OmniVoice.
+
+## Docs
+
+- [README.md](https://github.com/Aphranm/desktop-apps/blob/main/README.md): overview, direct download table, FAQ, run-from-source summary, keywords.
+- [apps.json](https://github.com/Aphranm/desktop-apps/blob/main/apps.json): machine-readable catalog (features, tech stack, platform, download URLs, source paths, keywords).
+- [Book2Audio README](https://github.com/Aphranm/desktop-apps/blob/main/apps/book2audio/README.md): install, usage, source run, model folder layout, rebuilding, experimental Qwen3-TTS studio, troubleshooting.
+- [StudyVault README](https://github.com/Aphranm/desktop-apps/blob/main/apps/studyvault/README.md): features, install, first run, vault storage and security, source run, rebuild instructions, troubleshooting.
+- [ytdownloader README](https://github.com/Aphranm/desktop-apps/blob/main/apps/ytdownloader/README.md): step-by-step usage, troubleshooting, fair-use notes.
+- [Faulty README](https://github.com/Aphranm/desktop-apps/blob/main/apps/faulty/README.md) and [SETUP-GUIDE.md](https://github.com/Aphranm/desktop-apps/blob/main/apps/faulty/SETUP-GUIDE.md): features, one-command setup, manual JavaFX run.
+- [Speech Tools README](https://github.com/Aphranm/desktop-apps/blob/main/apps/speech-tools/README.md): dependencies, model paths, GUI workflows, troubleshooting.
+- [LICENSE](https://github.com/Aphranm/desktop-apps/blob/main/LICENSE): MIT.
+
+## Notes
+
+- Large binaries (installers/exe) and AI model weights are intentionally not committed to git; they are attached to GitHub Releases under tag v1.0.0.
+- All three downloadable apps target Windows 10/11 x64 and are unsigned (SmartScreen may warn: More info → Run anyway).
+- Book2Audio and StudyVault run fully offline; StudyVault data stays in the local encrypted vault. The Downloader only fetches the media you request.
+- StudyVault's installer keeps the original filename StudyProgressIdentifier_Setup.exe and app name "Study Progress Identifier".

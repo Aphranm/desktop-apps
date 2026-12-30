@@ -1,0 +1,19 @@
+# Book2Audio - main app (desktop-built version, uses local sherpa-onnx models)
+# Python 3.11+ on Windows 10/11 x64
+PyQt6
+sherpa-onnx
+lameenc
+numpy
+pypdf
+python-docx
+
+# For building the installer / executable (optional):
+# pyinstaller
+
+# For the experimental Qwen3-TTS studio (experimental/qwen3_tts_studio.py) also install:
+# torch
+# soundfile
+# qwen-tts
+# ebooklib
+# beautifulsoup4
+# and make sure ffmpeg is available on PATH (optional, for MP3 output)

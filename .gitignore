@@ -1,0 +1,63 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- Build outputs & binaries (shipped via GitHub Releases instead) ----
+build/
+dist/
+dist_installer/
+installer_out/
+*.exe
+*.msi
+*.dll
+*.pdb
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.ogg
+*.mp4
+*.mkv
+
+# ---- AI model weights & generated assets ----
+models/
+*.onnx
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.gguf
+*.glb
+*.hdr
+
+# ---- Java / IntelliJ / Gradle ----
+.idea/
+*.iml
+out/
+.gradle/
+*.class
+*.jar
+target/
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+*.tmp
+
+# ---- Secrets ----
+.env
+.env.*
+*.pem
+*.key
